@@ -705,9 +705,10 @@ export function KiboView({ mood = 'happy', style, mini = false, pedestal, intro,
           camera={{ fov: 26, position: [0, 1.5, 8.6] }}
           gl={{ antialias: true }}
           frameloop={paused || bg || appLocked ? 'never' : 'always'}
-          onCreated={({ gl, camera, viewport, setDpr }) => {
+          onCreated={({ gl, camera }) => {
             gl.outputColorSpace = THREE.SRGBColorSpace
-            setDpr(Math.min(viewport.dpr, mini ? 1.5 : 2)) // cap the pixel ratio: 3x screens cost more than they show
+            // no dpr cap here: expo-gl's drawing buffer is fixed to the view size, so a lower dpr draws the scene
+            // into the bottom-left corner only
             camera.lookAt(0, 1.28, 0)
           }}
           style={{ flex: 1 }}

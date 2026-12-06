@@ -13,7 +13,7 @@
   "vars": {
     "CLUSTER": "devnet",
     "SIWS_DOMAIN": "kibo.app",
-    "RPC_DEVNET": "https://api.devnet.solana.com",
+    "RPC_DEVNET": "https://devnet.rpcpool.com",
     "RPC_MAINNET": "https://api.mainnet-beta.solana.com",
     "CG_PLAN": "pro"
   },

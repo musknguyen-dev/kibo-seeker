@@ -33,7 +33,20 @@ const store = Platform.OS === 'web'
 type PinRecord = { v: 1; salt: string; hash: string; iter: number }
 type Fails = { count: number; until: number }
 
-async function derive(pin: string, salt: Uint8Array, iter: number) {
+// PBKDF2-SHA256. On the phone we use the native implementation (react-native-quick-crypto): the same result,
+// in well under a second instead of ~40 s of pure JS on Hermes. Web preview / tests fall back to @noble/hashes.
+async function derive(pin: string, salt: Uint8Array, iter: number): Promise<Uint8Array> {
+  if (Platform.OS !== 'web') {
+    try {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const qc = require('react-native-quick-crypto') as { pbkdf2: (p: Uint8Array, s: Uint8Array, i: number, k: number, d: string, cb: (e: Error | null, key?: Uint8Array) => void) => void }
+      return await new Promise<Uint8Array>((resolve, reject) =>
+        qc.pbkdf2(new TextEncoder().encode(pin), salt, iter, 32, 'sha256', (e, key) => (e || !key ? reject(e ?? new Error('pbkdf2')) : resolve(new Uint8Array(key)))),
+      )
+    } catch {
+      // native module unavailable: use the JS implementation below
+    }
+  }
   return pbkdf2Async(sha256, new TextEncoder().encode(pin), salt, { c: iter, dkLen: 32, asyncTick: 20 })
 }
 function sameBytes(a: Uint8Array, b: Uint8Array) {
