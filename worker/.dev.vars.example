@@ -1,0 +1,19 @@
+# Copy to .dev.vars for `wrangler dev --local` (never commit .dev.vars).
+# `npm run keygen` creates .dev.vars with JWT_SECRET and a fresh DEVNET authority keypair.
+# In production use: wrangler secret put <NAME>
+
+# HS256 secret for session JWTs (32+ random bytes, base64/hex)
+JWT_SECRET=change-me-to-a-long-random-string
+
+# DEVNET ONLY "Kibo authority" keypair: fee payer + update authority for pet NFTs.
+# base58 secret key OR a JSON array of 64 numbers (Solana CLI keypair format).
+KIBO_AUTHORITY_SECRET=
+
+# Optional: CoinGecko key. Set CG_PLAN var to "demo" or "pro" to match.
+CG_API_KEY=
+
+# Optional: Jupiter Swap API V2 key (https://developers.jup.ag/portal)
+JUP_API_KEY=
+
+# Optional: Jupiter referral account (public key) to collect the 0.5% referral fee
+JUP_REFERRAL_ACCOUNT=

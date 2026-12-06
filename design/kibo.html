@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Kibo 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }</script>
+<style>
+body{margin:0;height:100vh;background:radial-gradient(80% 70% at 50% 60%,#fff6ec,#e9e1ff);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Fredoka}
+canvas{width:min(90vw,520px);height:min(74vh,600px)}
+.moods{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.moods button{font:600 15px Fredoka;border:0;border-radius:16px;padding:10px 16px;cursor:pointer;color:#2a2340;background:linear-gradient(180deg,#fff,#f1ecff);box-shadow:0 4px 0 #cfc4f0,inset 0 1px 0 #fff}
+.moods button.on{color:#fff;background:linear-gradient(180deg,#b99cff,#7b57f5);box-shadow:0 4px 0 #5634d6,inset 0 1px 0 rgba(255,255,255,.5)}
+</style>
+</head><body>
+<canvas id="k" data-kibo="kibo" data-mood="happy"></canvas>
+<div class="moods">
+  <button class="on" data-m="happy">Happy</button><button data-m="celebrate">Celebrate</button><button data-m="alert">Alert</button>
+  <button data-m="sad">Sad</button><button data-m="love">Love</button><button data-m="wow">Wow</button><button data-m="sleepy">Sleepy</button>
+</div>
+<div class="moods views" style="margin-top:10px">
+  <button data-v="0">Front</button><button data-v="1.57">Side</button><button data-v="3.14">Back</button><button data-v="">Free</button>
+</div>
+<script type="module">
+import { mount } from './kibo3d.js?v=20';
+const c = document.getElementById('k'); mount(c);
+document.querySelectorAll('.moods:not(.views) button').forEach(b => b.onclick = () => { document.querySelectorAll('.moods:not(.views) button').forEach(x => x.classList.remove('on')); b.classList.add('on'); c.kibo.setMood(b.dataset.m); });
+document.querySelectorAll('.views button').forEach(b => b.onclick = () => c.kibo.setView(b.dataset.v === '' ? null : +b.dataset.v));
+</script>
+</body></html>

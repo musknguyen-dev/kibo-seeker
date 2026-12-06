@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kibo – UI design v3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=16">
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }</script>
+</head>
+<body>
+
+<header class="page-head">
+  <h1>Kibo <span>· UI v3 · game + liquid glass · English</span></h1>
+  <p>Kéo để xoay Kibo, chạm để bé nhún, rê chuột để bé nhìn theo. Mọi nút dùng chung một kiểu: nút hành động thì nổi khối, thông tin thì phẳng.</p>
+</header>
+
+<!-- button system -->
+<section class="kit">
+  <div class="kit-col">
+    <small>Hệ nút (một kiểu duy nhất)</small>
+    <div class="kit-row">
+      <button class="btn">Primary</button>
+      <button class="btn gold">Reward</button>
+      <button class="btn mint">Safe / Up</button>
+      <button class="btn coral">Down</button>
+      <button class="btn glass">Secondary</button>
+    </div>
+    <div class="kit-row">
+      <button class="btn sm">Small</button>
+      <button class="btn sm gold">Claim</button>
+      <button class="btn sm glass">25%</button>
+      <button class="btn ic glass"><span data-i="bell"></span></button>
+      <button class="btn ic"><span data-i="swap"></span></button>
+      <button class="btn ic gold"><span data-i="gift"></span></button>
+    </div>
+  </div>
+  <div class="kit-col">
+    <small>Biểu cảm của Kibo</small>
+    <div class="faces">
+      <span><canvas data-face="happy"></canvas>Happy</span>
+      <span><canvas data-face="joy"></canvas>Joy</span>
+      <span><canvas data-face="celebrate"></canvas>Level up</span>
+      <span><canvas data-face="love"></canvas>Love</span>
+      <span><canvas data-face="wow"></canvas>Wow</span>
+      <span><canvas data-face="alert"></canvas>Alert</span>
+      <span><canvas data-face="sad"></canvas>Sad</span>
+      <span><canvas data-face="sleepy"></canvas>Sleepy</span>
+    </div>
+  </div>
+</section>
+
+<main class="gallery">
+
+<!-- 1 WELCOME -->
+<figure class="device">
+  <div class="screen deep">
+    <div class="status"><b>9:41</b><span>5G ▮▮▮</span></div>
+    <div class="logo">kibo</div>
+    <div class="chip center-chip">The plush pet that grows with your wallet</div>
+    <div class="stage tall"><div class="pedestal"></div><canvas data-kibo="kibo" data-mood="happy"></canvas></div>
+    <div class="cta">
+      <button class="btn lg"><span data-i="wallet"></span>Connect wallet</button>
+      <button class="btn lg glass dark"><span data-i="plus"></span>Create a new wallet</button>
+      <div class="trust"><span><span data-i="shield"></span>Non-custodial</span><span><span data-i="lock"></span>You sign everything</span></div>
+    </div>
+  </div>
+  <figcaption><b>1. Màn đầu tiên</b>Nền đêm tím sâu, Kibo kem nổi bật. Hai lựa chọn rõ ràng, dưới cùng là cam kết an toàn.</figcaption>
+</figure>
+
+<!-- 2 CREATE WALLET -->
+<figure class="device">
+  <div class="screen deep">
+    <div class="status"><b>9:41</b><span>5G ▮▮▮</span></div>
+    <div class="logo">kibo</div>
+    <div class="scrim"></div>
+    <div class="sheet">
+      <i class="grab"></i>
+      <h2>Create a new wallet</h2>
+      <p class="muted">Pick a Solana wallet. When you come back, Kibo connects automatically.</p>
+      <div class="opt rec"><span class="w-ic logo" style="background-image:url('https://framerusercontent.com/images/9adTturzH0ZQJzW8k9kigGzkuw.png')"></span><div><b>Seed Vault</b><small>By Solana Mobile · built into Seeker</small></div><span class="tag">Recommended</span></div>
+      <div class="opt"><span class="w-ic logo" style="background-image:url('https://phantom.com/_web_platform_assets/apple-touch-icon.png')"></span><div><b>Phantom</b><small>Get it on dApp Store or Google Play</small></div><span data-i="chev" class="muted"></span></div>
+      <div class="opt"><span class="w-ic logo" style="background-image:url('https://www.solflare.com/wp-content/themes/solflare-web-2024/static/ui/favicon/apple-touch-icon.png')"></span><div><b>Solflare</b><small>Get it on dApp Store or Google Play</small></div><span data-i="chev" class="muted"></span></div>
+      <div class="safe-note"><span data-i="shield"></span>Kibo never sees or stores your recovery phrase.</div>
+      <button class="btn lg">Continue with Seed Vault</button>
+    </div>
+  </div>
+  <figcaption><b>2. Tạo ví</b>Bảng trượt tối, một lựa chọn được khuyên dùng có viền sáng, nút chính ghi rõ sẽ mở ví nào. Logo lấy từ trang chính thức của từng ví (Seed Vault dùng logo Solana Mobile).</figcaption>
+</figure>
+
+<!-- 2b CONNECTING -->
+<figure class="device">
+  <div class="screen deep">
+    <div class="status"><b>9:41</b><span>5G ▮▮▮</span></div>
+    <h2 class="title center" style="margin-top:14px">Connecting your wallet</h2>
+    <p class="center muted" style="margin-top:-6px">Approve the request in Seed Vault</p>
+    <div class="connect-orb"><canvas data-face="wow"></canvas></div>
+    <ul class="c-steps dark-panel">
+      <li class="done"><i data-i="check"></i>Wallet opened</li>
+      <li class="now"><i></i>Approve the connection</li>
+      <li class="todo"><i>3</i>Sign in to Kibo (free, no fee)</li>
+    </ul>
+    <div class="perm">
+      <div class="dark-panel can"><b>KIBO CAN</b>See your public address and token balances</div>
+      <div class="dark-panel never"><b>KIBO CAN'T</b>Move funds without your signature</div>
+    </div>
+    <div class="cta"><button class="btn lg glass dark">Cancel</button></div>
+  </div>
+  <figcaption><b>3. Đang kết nối</b>Màn chờ khi ví hiện yêu cầu: vòng sáng quay, Kibo tròn mắt chờ, 3 bước rõ ràng và Kibo được phép làm gì, không được làm gì.</figcaption>
+</figure>
+
+<!-- 3 HATCH -->
+<figure class="device">
+  <div class="screen dusk">
+    <div class="status"><b>9:41</b><span>5G ▮▮▮</span></div>
+    <div class="steps">
+      <span class="done"><b><i data-i="check"></i></b>Wallet</span><i class="ln on"></i>
+      <span class="on"><b>2</b>Hatch</span><i class="ln"></i>
+      <span><b>3</b>Name</span>
+    </div>
+    <div class="stage tall"><div class="rays"></div><div class="pedestal gold"></div><canvas data-kibo="egg"></canvas></div>
+    <h2 class="title center">Your egg is ready!</h2>
+    <p class="center muted">Kibo is your own NFT. Free to claim.</p>
+    <div class="cta">
+      <button class="btn lg gold"><span data-i="sparkle"></span>Hatch for free</button>
+      <p class="fine">Network fee is on us · you only sign</p>
+    </div>
+  </div>
+  <figcaption><b>4. Ấp trứng</b>Mint NFT miễn phí, trứng lắc rồi nở.</figcaption>
+</figure>
+
+<!-- 4 HOME -->
+<figure class="device">
+  <div class="screen sky home">
+    <div class="status"><b>9:41</b><span>5G ▮▮▮</span></div>
+    <div class="hud">
+      <div class="avatar"><div class="lv-ring" style="--p:71"><b>7</b></div><div><b>Mochi</b><small>640 / 900 XP</small></div></div>
+      <div class="cur"><i class="coin"></i>1,240</div>
+      <button class="btn ic glass"><span data-i="bell"></span><i class="badge">3</i></button>
+    </div>
+    <div class="home-scroll" data-scroll="0">
+      <div class="stage home-stage">
+        <div class="speech">My wallet is up <b class="up w-chg-txt">+3.2%</b> today!</div>
+        <div class="side left">
+          <button class="btn ic glass lgi"><span data-i="target"></span><i class="badge">3</i><em>Quests</em></button>
+          <button class="btn ic glass lgi"><span data-i="scan"></span><em>Scan</em></button>
+        </div>
+        <div class="side right">
+          <button class="btn ic glass lgi"><span data-i="gift"></span><i class="badge">1</i><em>Rewards</em></button>
+          <button class="btn ic glass lgi"><span data-i="trophy"></span><em>Ranks</em></button>
+        </div>
+        <div class="pedestal"></div>
+        <canvas data-kibo="kibo" data-mood="happy"></canvas>
+      </div>
+      <div class="stats panel">
+        <div class="stat"><span class="s-ic pink" data-i="heart"></span><div class="gbar pink"><i style="width:86%"></i></div></div>
+        <div class="stat"><span class="s-ic orange" data-i="food"></span><div class="gbar orange"><i style="width:64%"></i></div></div>
+        <div class="stat"><span class="s-ic violet" data-i="refund"></span><div class="rebate-txt"><b>25% back</b>on swap fees</div></div>
+      </div>
+      <button class="wallet panel w-card">
+        <div><small>Your wallet</small><b class="w-total">$1,284.50</b></div>
+        <span class="up-chip w-chg">+3.2%</span>
+        <div class="w-logos" id="w-logos"></div>
+        <span class="w-more">Your tokens<span data-i="chevd"></span></span>
+      </button>
+      <section class="hold">
+        <div class="sec-head"><b>Your tokens</b><a>Manage</a></div>
+        <div class="alloc panel"><div class="alloc-bar"></div><div class="alloc-key"></div></div>
+        <div class="hold-list panel"></div>
+        <div class="settings panel"><div class="st"><span data-i="eye"></span>Hide small balances<i class="sw"></i></div></div>
+        <p class="attr center">Prices: CoinGecko</p>
+      </section>
+    </div>
+    <nav class="dock" data-on="home"></nav>
+  </div>
+  <figcaption><b>5. Home</b>HUD cố định trên cùng, Kibo trên bệ kính. Bấm vào thẻ Your wallet là màn tự cuộn xuống danh sách token đang có.</figcaption>
+</figure>
+
+<!-- 4b HOME TOKENS -->
+<figure class="device">
+  <div class="screen sky home">
+    <div class="status"><b>9:41</b><span>5G ▮▮▮</span></div>
+    <div class="hud">
+      <div class="avatar"><div class="lv-ring" style="--p:71"><b>7</b></div><div><b>Mochi</b><small>640 / 900 XP</small></div></div>
+      <div class="cur"><i class="coin"></i>1,240</div>
+      <button class="btn ic glass"><span data-i="bell"></span><i class="badge">3</i></button>
+    </div>
+    <div class="home-scroll" data-scroll="1">
+      <div class="stage home-stage">
+        <div class="speech">My wallet is up <b class="up w-chg-txt">+3.2%</b> today!</div>
+        <div class="side left">
+          <button class="btn ic glass lgi"><span data-i="target"></span><i class="badge">3</i><em>Quests</em></button>
+          <button class="btn ic glass lgi"><span data-i="scan"></span><em>Scan</em></button>
+        </div>
+        <div class="side right">
+          <button class="btn ic glass lgi"><span data-i="gift"></span><i class="badge">1</i><em>Rewards</em></button>
+          <button class="btn ic glass lgi"><span data-i="trophy"></span><em>Ranks</em></button>
+        </div>
+        <div class="pedestal"></div>
+        <canvas data-kibo="kibo" data-mood="happy"></canvas>
+      </div>
+      <div class="stats panel">
+        <div class="stat"><span class="s-ic pink" data-i="heart"></span><div class="gbar pink"><i style="width:86%"></i></div></div>
+        <div class="stat"><span class="s-ic orange" data-i="food"></span><div class="gbar orange"><i style="width:64%"></i></div></div>
+        <div class="stat"><span class="s-ic violet" data-i="refund"></span><div class="rebate-txt"><b>25% back</b>on swap fees</div></div>
+      </div>
+      <button class="wallet panel w-card">
+        <div><small>Your wallet</small><b class="w-total">$1,284.50</b></div>
+        <span class="up-chip w-chg">+3.2%</span>
+        <div class="w-logos" id="w-logos"></div>
+        <span class="w-more">Your tokens<span data-i="chevd"></span></span>
+      </button>
+      <section class="hold">
+        <div class="sec-head"><b>Your tokens</b><a>Manage</a></div>
+        <div class="alloc panel"><div class="alloc-bar"></div><div class="alloc-key"></div></div>
+        <div class="hold-list panel"></div>
+        <div class="settings panel"><div class="st"><span data-i="eye"></span>Hide small balances<i class="sw"></i></div></div>
+        <p class="attr center">Prices: CoinGecko</p>
+      </section>
+    </div>
+    <nav class="dock" data-on="home"></nav>
+  </div>
+  <figcaption><b>6. Home · Your tokens</b>Sau khi bấm Your wallet: biểu đồ phân bổ tài sản, danh sách token kèm logo, số lượng, giá trị và % 24h, có công tắc ẩn số dư nhỏ.</figcaption>
+</figure>
+
+<!-- EXPLORE -->
+<figure class="device">
+  <div class="screen sky">
+    <div class="status"><b>9:41</b><span>5G ▮▮▮</span></div>
+    <div class="topline"><h2 class="title">Explore</h2><button class="btn ic glass"><span data-i="star"></span></button></div>
+    <div class="search panel"><span data-i="search"></span><span>Search tokens, pools or paste an address</span></div>
+    <div class="ex-scroll">
+      <section class="ex-sec">
+        <div class="sec-head"><b>Market</b><a>See all</a></div>
+        <div class="mk-list panel" id="market"></div>
+      </section>
+      <section class="ex-sec">
+        <div class="sec-head"><b>Trending on Solana</b><a>See all</a></div>
+        <div class="trend" id="trending"></div>
+      </section>
+      <section class="ex-sec">
+        <div class="sec-head"><b>New pools · checked by Kibo</b><a>See all</a></div>
+        <div class="h-list panel">
+          <div class="h-row"><span class="pair one"><i class="tk" data-tk="wif"></i></span><div><b>WIF / SOL</b><small>Created 2h ago · $1.2M liquidity</small></div><span class="risk ok">Safe</span></div>
+          <div class="h-row"><span class="pair one"><i class="tk" data-tk="jto"></i></span><div><b>JTO / USDC</b><small>Created 5h ago · $340K liquidity</small></div><span class="risk warn">Caution</span></div>
+        </div>
+      </section>
+      <section class="ex-sec soon">
+        <div class="sec-head"><b>More coming soon</b></div>
+        <div class="soon-row"><span class="panel">Tokenized stocks</span><span class="panel">Learn</span><span class="panel">Leaderboard</span></div>
+      </section>
+    </div>
+    <nav class="dock" data-on="explore"></nav>
+  </div>
+  <figcaption><b>7. Explore</b>Tab Explore (icon la bàn) gồm nhiều section xếp dọc: Market (4 token, bấm See all để xem hết), Trending, New pools có Kibo kiểm tra an toàn, và chỗ cho các section thêm sau. Dữ liệu và logo lấy thật từ CoinGecko.</figcaption>
+</figure>
+
+<!-- HISTORY -->
+<figure class="device">
+  <div class="screen sky">
+    <div class="status"><b>9:41</b><span>5G ▮▮▮</span></div>
+    <div class="topline"><h2 class="title">History</h2><button class="btn ic glass"><span data-i="filter"></span></button></div>
+    <div class="month panel">
+      <small>THIS MONTH</small>
+      <div class="m-row">
+        <span><b>14</b><small>swaps</small></span>
+        <span><b class="v">$0.84</b><small>fees back</small></span>
+        <span><b class="g">+320</b><small>Kibo XP</small></span>
+      </div>
+    </div>
+    <div class="seg"><a class="on">All</a><a>Swaps</a><a>Transfers</a><a>Rewards</a></div>
+    <div class="h-day">Today</div>
+    <div class="h-list panel">
+      <div class="h-row"><span class="pair"><i class="tk" data-tk="sol"></i><i class="tk" data-tk="jup"></i></span><div><b>Swapped SOL → JUP</b><small>10:24 · +20 XP · $0.09 back</small></div><div class="r"><b class="up">+93.8 JUP</b><small>−0.5 SOL</small></div></div>
+      <div class="h-row"><span class="h-ic gold" data-i="gift"></span><div><b>Quest reward</b><small>09:02 · Visit Kibo</small></div><div class="r"><b>+10 XP</b><small>+5 Bites</small></div></div>
+    </div>
+    <div class="h-day">Yesterday</div>
+    <div class="h-list panel">
+      <div class="h-row"><span class="h-ic violet" data-i="refund"></span><div><b>Fee refund paid</b><small>Weekly · level 7 (25%)</small></div><div class="r"><b class="up">+0.0021 SOL</b><small>to your wallet</small></div></div>
+      <div class="h-row"><span class="pair"><i class="tk" data-tk="bonk"></i><i class="tk" data-tk="usdc"></i></span><div><b>Swapped BONK → USDC</b><small>18:40 · +20 XP</small></div><div class="r"><b class="up">+42.10 USDC</b><small>−23.6M BONK</small></div></div>
+      <div class="h-row"><span class="pair one"><i class="tk" data-tk="sol"></i></span><div><b>Received SOL</b><small>12:15 · from 9fQz…k2Ld</small></div><div class="r"><b class="up">+1.2 SOL</b><small>≈ $69.34</small></div></div>
+    </div>
+    <nav class="dock" data-on="history"></nav>
+  </div>
+  <figcaption><b>8. History</b>Lịch sử giao dịch theo ngày như ví: swap, nhận, tiền hoàn phí và phần thưởng nhiệm vụ, tóm tắt tháng ở trên.</figcaption>
+</figure>
+
+<!-- PROFILE -->
+<figure class="device">
+  <div class="screen candy-bg long">
+    <div class="status"><b>9:41</b><span>5G ▮▮▮</span></div>
+    <div class="topline"><h2 class="title">Profile</h2><button class="btn ic glass"><span data-i="qr"></span></button></div>
+    <div class="pf-card panel">
+      <canvas class="mini" data-kibo="kibo" data-mood="love"></canvas>
+      <div>
+        <b class="pf-name">Mochi</b>
+        <span class="addr"><span data-i="wallet"></span>7xKX…q9Fd<span data-i="copy"></span></span>
+        <span class="seeker"><span data-i="shield"></span>Seeker Genesis holder</span>
+      </div>
+    </div>
+    <div class="pf-stats">
+      <div class="panel"><b>7</b><small>Level</small></div>
+      <div class="panel"><b class="v">25%</b><small>Fee back</small></div>
+      <div class="panel"><b>12</b><small>Day streak</small></div>
+    </div>
+    <div class="sec-head"><b>Closet</b><a>See all</a></div>
+    <div class="closet-row">
+      <div class="item panel epic owned"><div class="art" style="--c:#e9c55e"></div><b>Specs</b></div>
+      <div class="item panel common"><div class="art" style="--c:#e79c8c"></div><b>Scarf</b></div>
+      <div class="item panel rare"><div class="art" style="--c:#7fb4e0"></div><b>Frog hat</b></div>
+      <div class="item panel legend locked"><div class="art" style="--c:#e7a9c6"></div><b>Crown</b></div>
+    </div>
+
+    <div class="grp">Wallet</div>
+    <div class="settings panel">
+      <div class="st"><span class="si violet" data-i="wallet"></span><div>Connected wallet<small>Seed Vault · 7xKX…q9Fd</small></div><span data-i="chev"></span></div>
+      <div class="st"><span class="si violet" data-i="book"></span>Address book<em>3 contacts</em><span data-i="chev"></span></div>
+      <div class="st"><span class="si violet" data-i="link"></span>Wallet permissions<em>View only</em><span data-i="chev"></span></div>
+    </div>
+
+    <div class="grp">Security</div>
+    <div class="settings panel">
+      <div class="st"><span class="si mint" data-i="finger"></span>App lock<small class="inl">Fingerprint</small><i class="sw on"></i></div>
+      <div class="st"><span class="si mint" data-i="history"></span>Auto-lock<em>After 5 min</em><span data-i="chev"></span></div>
+      <div class="st"><span class="si mint" data-i="shield"></span>Confirm every transaction<i class="sw on"></i></div>
+      <div class="st"><span class="si mint" data-i="lock"></span><div>Recovery phrase<small>Kept safe in Seed Vault, never in Kibo</small></div><span data-i="chev"></span></div>
+    </div>
+
+    <div class="grp">Trading</div>
+    <div class="settings panel">
+      <div class="st"><span class="si gold" data-i="filter"></span>Default slippage<em>0.5%</em><span data-i="chev"></span></div>
+      <div class="st"><span class="si gold" data-i="zap"></span>Priority fee<em>Auto</em><span data-i="chev"></span></div>
+      <div class="st"><span class="si gold" data-i="shield"></span>Warn me on risky tokens<i class="sw on"></i></div>
+      <div class="st"><span class="si gold" data-i="globe"></span>Network<em>Solana Mainnet</em><span data-i="chev"></span></div>
+    </div>
+
+    <div class="grp">Preferences</div>
+    <div class="settings panel">
+      <div class="st"><span class="si sky" data-i="dollar"></span>Currency<em>USD</em><span data-i="chev"></span></div>
+      <div class="st"><span class="si sky" data-i="globe"></span>Language<em>English</em><span data-i="chev"></span></div>
+      <div class="st"><span class="si sky" data-i="moon"></span>Appearance<em>System</em><span data-i="chev"></span></div>
+      <div class="st"><span class="si sky" data-i="eye"></span>Hide small balances<i class="sw"></i></div>
+      <div class="st"><span class="si sky" data-i="bell"></span>Notifications<em>Price alerts, Kibo</em><span data-i="chev"></span></div>
+      <div class="st"><span class="si sky" data-i="volume"></span>Sound &amp; haptics<i class="sw on"></i></div>
+    </div>
+
+    <div class="grp">Kibo</div>
+    <div class="settings panel">
+      <div class="st"><span class="si pink" data-i="sparkle"></span>Evolution<em>Lv 10 · Flow</em><span data-i="chev"></span></div>
+      <div class="st"><span class="si pink" data-i="heart"></span>Rename Kibo<em>Mochi</em><span data-i="chev"></span></div>
+      <div class="st"><span class="si pink" data-i="refund"></span>Fee rebates<em>Paid weekly</em><span data-i="chev"></span></div>
+    </div>
+
+    <div class="grp">Support &amp; about</div>
+    <div class="settings panel">
+      <div class="st"><span class="si gray" data-i="help"></span>Help center<span data-i="chev"></span></div>
+      <div class="st"><span class="si gray" data-i="chat"></span>Report a problem<span data-i="chev"></span></div>
+      <div class="st"><span class="si gray" data-i="doc"></span>Terms &amp; privacy<span data-i="chev"></span></div>
+      <div class="st"><span class="si gray" data-i="info"></span>Data by CoinGecko<em>v1.0.0</em><span data-i="chev"></span></div>
+    </div>
+
+    <button class="btn lg glass danger-btn"><span data-i="logout"></span>Disconnect wallet</button>
+    <nav class="dock" data-on="profile"></nav>
+  </div>
+  <figcaption><b>9. Profile</b>Cả màn Profile khi cuộn hết: Kibo và tủ đồ ở trên, bên dưới là đủ nhóm cài đặt như một ví (Wallet, Security, Trading, Preferences, Kibo, Support), cuối cùng là Disconnect wallet.</figcaption>
+</figure>
+
+<!-- 5 QUESTS -->
+<figure class="device">
+  <div class="screen candy-bg">
+    <div class="status"><b>9:41</b><span>5G ▮▮▮</span></div>
+    <div class="topline"><button class="btn ic glass"><span data-i="back"></span></button><h2 class="title">Quests</h2><span class="chip streak"><span data-i="flame"></span>5-day streak · x1.5</span></div>
+    <div class="chest-track panel">
+      <div class="ct-bar"><i style="width:40%"></i></div>
+      <div class="chests"><span class="chest open"><i class="ch"></i>1</span><span class="chest ready"><i class="ch"></i>3</span><span class="chest"><i class="ch"></i>5</span></div>
+      <small>Finish 3 quests to open the silver chest</small>
+    </div>
+    <div class="q panel"><span class="q-ic sky" data-i="target"></span><div><b>Guess BONK's next hour</b><small>Double XP if you're right</small></div><span class="reward"><i class="xp">XP</i>50</span></div>
+    <div class="q panel"><span class="q-ic mint" data-i="swap"></span><div><b>Make a swap</b><div class="mini-bar"><i style="width:30%"></i></div><small>3 of 10 today</small></div><span class="reward"><i class="xp">XP</i>20</span></div>
+    <div class="q panel"><span class="q-ic coral" data-i="shield"></span><div><b>Scan a token before buying</b><small>Paste an address or scan a QR</small></div><span class="reward"><i class="xp">XP</i>15</span></div>
+    <div class="q panel claim"><span class="q-ic gold" data-i="check"></span><div><b>Visit Kibo</b><small>Completed</small></div><button class="btn sm gold">Claim</button></div>
+    <div class="q panel weekly"><span class="q-ic violet" data-i="trophy"></span><div><b>Weekly: hold SOL through a dip</b><div class="mini-bar v"><i style="width:55%"></i></div></div><span class="reward rare">Rare hat</span></div>
+    <nav class="dock" data-on="home"></nav>
+  </div>
+  <figcaption><b>10. Quests</b>Rương mốc 1/3/5, thưởng XP rõ ràng, nút Claim vàng khi xong.</figcaption>
+</figure>
+
+<!-- 6 CANDLE -->
+<figure class="device">
+  <div class="screen night">
+    <div class="status light"><b>9:41</b><span>5G ▮▮▮</span></div>
+    <div class="topline light"><button class="btn ic glass dark"><span data-i="back"></span></button><h2 class="title">Candle Guess</h2><span class="reward glow"><i class="xp">XP</i>50</span></div>
+    <div class="panel dark token-row"><i class="tk lg" data-tk="bonk"></i><div><b>BONK</b><small>Solana</small></div><div class="r"><b>$0.0000231</b><small class="up">+12.4% 24h</small></div></div>
+    <div class="panel dark chart"><svg id="candles" viewBox="0 0 300 160"></svg><p class="attr">15m candles · CoinGecko</p></div>
+    <div class="timer"><div class="t-ring"><b>59:42</b></div><span>In 1 hour, BONK will be…</span></div>
+    <div class="duo">
+      <button class="btn mint col"><span data-i="up"></span>Higher</button>
+      <button class="btn coral col"><span data-i="down"></span>Lower</button>
+    </div>
+    <p class="fine light">62% of players say Higher · played for points</p>
+  </div>
+  <figcaption><b>11. Candle Guess</b>Nền tối kiểu đấu trường, đồng hồ đếm ngược, hai nút lớn cùng hệ.</figcaption>
+</figure>
+
+<!-- 7 SWAP -->
+<figure class="device">
+  <div class="screen sky">
+    <div class="status"><b>9:41</b><span>5G ▮▮▮</span></div>
+    <div class="topline"><h2 class="title">Swap</h2><span class="chip violet-t"><span data-i="refund"></span>25% back</span></div>
+    <div class="leg panel">
+      <small>You pay</small>
+      <div class="leg-row"><b class="amt">0.5</b><button class="btn sm glass tok"><i class="tk" data-tk="sol"></i>SOL<span data-i="chevd"></span></button></div>
+      <div class="pcts"><button class="btn xs glass">25%</button><button class="btn xs">50%</button><button class="btn xs glass">Max</button><small>≈ $71.20</small></div>
+    </div>
+    <button class="btn ic flip"><span data-i="swap"></span></button>
+    <div class="leg panel">
+      <small>You get</small>
+      <div class="leg-row"><b class="amt">93.8</b><button class="btn sm glass tok"><i class="tk" data-tk="jup"></i>JUP<span data-i="chevd"></span></button></div>
+      <div class="safe-line"><span data-i="shield"></span>Safe · $41M liquidity</div>
+    </div>
+    <div class="loot panel">
+      <small>THIS SWAP EARNS</small>
+      <div class="loot-row">
+        <span class="lt"><i class="xp big">XP</i><b>+20</b><small>Kibo XP</small></span>
+        <span class="lt"><i class="refund-i" data-i="refund"></i><b>$0.09</b><small>fee back</small></span>
+        <span class="lt"><i class="coin"></i><b>+5</b><small>Bites</small></span>
+      </div>
+      <div class="fee-line">Kibo fee 0.5% · network fee 0.000005 SOL</div>
+    </div>
+    <button class="btn lg">Swap now</button>
+    <p class="fine">Prices: CoinGecko · Route: Jupiter · swap 4 of 10 earns XP today</p>
+  </div>
+  <figcaption><b>12. Swap</b>Mỗi lệnh như mở phần thưởng: XP, tiền hoàn, Bites hiện trước khi ký.</figcaption>
+</figure>
+
+<!-- 8 SCAN -->
+<figure class="device">
+  <div class="screen danger">
+    <div class="status"><b>9:41</b><span>5G ▮▮▮</span></div>
+    <div class="topline"><button class="btn ic glass"><span data-i="back"></span></button><h2 class="title">Scan result</h2><span style="width:44px"></span></div>
+    <div class="alert-card panel">
+      <canvas class="mini" data-kibo="kibo" data-mood="alert"></canvas>
+      <div><span class="danger-tag">HIGH RISK</span><b class="tkname">PEPE2</b><small>7xKX…q9Fd · 3 hours old</small><div class="gauge"><i style="--v:82%"></i></div></div>
+    </div>
+    <div class="say panel">"Wait! This token has 3 red flags."</div>
+    <ul class="checks">
+      <li class="panel bad"><i></i><div><b>Creator can still mint more</b><small>Mint authority is open</small></div></li>
+      <li class="panel bad"><i></i><div><b>Top 10 wallets hold 72%</b><small>Easy to dump on buyers</small></div></li>
+      <li class="panel bad"><i></i><div><b>68% of last hour's trades are sells</b><small>Heavy selling pressure</small></div></li>
+      <li class="panel ok"><i></i><div><b>Can't be frozen</b><small>Freeze authority is off</small></div></li>
+    </ul>
+    <button class="btn lg mint">Skip this token · +25 XP</button>
+    <p class="fine">Token safety, holders and trades: CoinGecko</p>
+  </div>
+  <figcaption><b>13. Scan</b>Hộp cảnh báo kiểu game, Kibo toát mồ hôi, chọn bỏ qua thì được thưởng.</figcaption>
+</figure>
+
+<!-- 9 LEVEL UP -->
+<figure class="device">
+  <div class="screen royal">
+    <div class="status light"><b>9:41</b><span>5G ▮▮▮</span></div>
+    <div class="stage lvl"><div class="rays strong"></div><div class="pedestal gold"></div><canvas data-kibo="kibo" data-mood="celebrate"></canvas></div>
+    <div class="banner"><span>LEVEL UP</span><b>8</b></div>
+    <div class="rewards">
+      <div class="rw panel"><i class="refund-i" data-i="refund"></i><b>25% back</b><small>fee rebate</small></div>
+      <div class="rw panel"><i class="coin"></i><b>+200</b><small>Bites</small></div>
+      <div class="rw panel"><i class="gift" data-i="gift"></i><b>Knit scarf</b><small>new item</small></div>
+    </div>
+    <div class="ladder panel">
+      <div class="lad"><span class="past">Lv 5<em>25%</em></span><span>Lv 10<em>50%</em></span><span>Lv 15<em>75%</em></span><span class="max">Lv 20<em>100%</em></span></div>
+      <div class="lad-bar"><i style="width:30%"></i></div>
+      <small>Level 20: full fee refund</small>
+    </div>
+    <button class="btn lg gold">Sign to claim</button>
+  </div>
+  <figcaption><b>14. Level up</b>Tia sáng, băng rôn, ba phần thưởng, bậc thang hoàn phí tới 100%.</figcaption>
+</figure>
+
+<!-- 11 WIDGET -->
+<figure class="device">
+  <div class="screen wallpaper">
+    <div class="status light"><b>9:41</b><span>5G ▮▮▮</span></div>
+    <div class="notif panel">
+      <div class="n-head"><i class="n-app"></i><b>Kibo</b><small>now</small></div>
+      <b>BONK in your wallet is being sold hard</b>
+      <p>Down 18% in the last hour. Move it to USDC?</p>
+      <div class="n-act"><button class="btn sm glass">View</button><button class="btn sm">Swap to USDC</button></div>
+    </div>
+    <div class="widget panel">
+      <canvas class="mini" data-kibo="kibo" data-mood="love"></canvas>
+      <div><small>Kibo · Level 7</small><b>$1,284.50</b><span class="up-chip">+3.2%</span><div class="gbar violet thin"><i style="width:71%"></i></div></div>
+    </div>
+    <div class="apps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="kapp"></i></div>
+  </div>
+  <figcaption><b>15. Ngoài app</b>Widget kính trên màn hình chính, thông báo có nút hành động cùng hệ.</figcaption>
+</figure>
+
+</main>
+<script type="module" src="app.js?v=13"></script>
+</body>
+</html>

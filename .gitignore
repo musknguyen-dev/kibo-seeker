@@ -1,0 +1,25 @@
+# dependencies & builds
+node_modules/
+android/
+ios/
+*.apk
+*.aab
+.expo/
+dist/
+.wrangler/
+
+# secrets (never commit)
+.env
+.env*.local
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.keypair.json
+app/.webpreview-dev.md
+
+# local logs and scratch
+*.log
+app/e2e/out/
+design/bake/node_modules/
+design/icons/raw/
+design/backup/

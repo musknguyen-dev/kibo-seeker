@@ -1,0 +1,42 @@
+{
+  "name": "kibo-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "db:migrate:local": "wrangler d1 migrations apply kibo --local",
+    "keygen": "node scripts/keygen.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "rpc-relay": "node scripts/rpc-relay.mjs"
+  },
+  "dependencies": {
+    "@metaplex-foundation/mpl-core": "1.10.0",
+    "@metaplex-foundation/umi": "1.6.0",
+    "@metaplex-foundation/umi-bundle-defaults": "1.6.0",
+    "@noble/hashes": "1.8.0",
+    "@solana-mobile/skr-genesis-token": "1.0.1",
+    "@solana/kit": "6.10.0",
+    "@solana/wallet-standard-features": "1.5.0",
+    "@solana/wallet-standard-util": "1.2.0",
+    "hono": "4.13.23",
+    "jose": "6.2.19",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261203.1",
+    "@noble/curves": "1.9.7",
+    "bs58": "6.0.0",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12",
+    "wrangler": "4.171.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261201.1": true,
+    "bufferutil": false,
+    "utf-8-validate": false
+  }
+}

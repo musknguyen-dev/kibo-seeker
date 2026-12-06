@@ -1,0 +1,40 @@
+{
+  // Kibo API: Cloudflare Worker (Hono + D1 + KV + Cron). Deployed at https://kibo-api.pageforyou.workers.dev (devnet).
+  // Secrets (wrangler secret put): JWT_SECRET, KIBO_AUTHORITY_SECRET, KIBO_TOKEN_MINT, CG_API_KEY, JUP_API_KEY, JUP_REFERRAL_ACCOUNT.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kibo-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "alias": {
+    // @metaplex-foundation/umi-http-fetch imports node-fetch; Workers have a native fetch.
+    "node-fetch": "./src/shims/node-fetch.ts"
+  },
+  "vars": {
+    "CLUSTER": "devnet",
+    "SIWS_DOMAIN": "kibo.app",
+    "RPC_DEVNET": "https://api.devnet.solana.com",
+    "RPC_MAINNET": "https://api.mainnet-beta.solana.com",
+    "CG_PLAN": "pro"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kibo",
+      "database_id": "189998d7-8b19-4a88-876b-bfa495b5352e",
+      "preview_database_id": "00000000-0000-0000-0000-000000000000", // keeps `wrangler dev --local` on the existing local DB
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "4f3173e5dc9f4d388f8bcd522ffcc8ad",
+      "preview_id": "00000000000000000000000000000000"
+    }
+  ],
+  "triggers": {
+    "crons": ["*/5 * * * *"]
+  },
+  "observability": { "enabled": true }
+}
