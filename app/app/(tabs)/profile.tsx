@@ -1,3 +1,4 @@
+import { useScreenFocused } from '@/lib/use-screen-focused'
 import * as Clipboard from 'expo-clipboard'
 import { router } from 'expo-router'
 import * as WebBrowser from 'expo-web-browser'
@@ -26,6 +27,7 @@ type Tint = 'violet' | 'mint' | 'gold' | 'sky' | 'pink' | 'gray'
 const cycle = <T,>(list: T[], v: T) => list[(list.indexOf(v) + 1) % list.length]
 
 export default function Profile() {
+  const screenFocused = useScreenFocused() // pause the 3D Kibo while another screen is on top
   const { t } = useTranslation()
   const wallet = useSeekerWallet()
   const me = useMe()
@@ -69,7 +71,7 @@ export default function Profile() {
       <Header title={t('profile.title')} right={<Btn img="scan" tone="glass" a11y={t('profile.receiveA11y')} onPress={() => router.push('/receive')} />} />
       <ScrollView style={{ marginHorizontal: -16 }} contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 130, gap: 10 }} showsVerticalScrollIndicator={false}>
         <Panel style={{ flexDirection: 'row', alignItems: 'center', padding: 4, paddingRight: 14, borderRadius: 26 }}>
-          <KiboView mini mood="love" style={{ width: 118, height: 134 }} />
+          <KiboView mini mood="love" style={{ width: 118, height: 134 }} paused={!screenFocused} />
           <View style={{ flex: 1, gap: 6 }}>
             <Txt style={{ fontFamily: F.displayBold, fontSize: 24 }}>{me.data?.pet?.name?.replace(/^Kibo · /, '') ?? 'Kibo'}</Txt>
             <Pressable onPress={async () => { await Clipboard.setStringAsync(addr); dialog.alert(t('common.copied'), short(addr), 'wallet') }}>

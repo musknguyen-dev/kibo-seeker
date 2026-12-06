@@ -1,4 +1,5 @@
 // WEB PREVIEW build of kibo-view.tsx (same model, shaders and animation; browser R3F instead of the native one).
+import { FrameCap } from '@/components/frame-cap'
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber'
 import { Asset } from 'expo-asset'
 import * as Haptics from 'expo-haptics'
@@ -561,6 +562,19 @@ export function KiboView({ mood = 'happy', style, mini = false, pedestal, intro,
   const appLocked = useAppLock((st) => st.locked) // the lock screen covers the app: no need to draw
   const wear = outfit ?? equipped
   const drag = useRef(0)
+  // 30 fps while someone is playing with Kibo, 20 fps once nobody has touched it for a while (heat / battery)
+  const [idle, setIdle] = useState(false)
+  const idleTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const wake = useRef(() => {})
+  wake.current = () => {
+    setIdle(false)
+    if (idleTimer.current) clearTimeout(idleTimer.current)
+    idleTimer.current = setTimeout(() => setIdle(true), 15000)
+  }
+  useEffect(() => {
+    wake.current()
+    return () => { if (idleTimer.current) clearTimeout(idleTimer.current) }
+  }, [])
   const fx = useRef<Fx>({ pending: null, petting: false, px: 0 })
   const start = useRef(0)
   const size = useRef({ w: 1, h: 1 })
@@ -640,6 +654,7 @@ export function KiboView({ mood = 'happy', style, mini = false, pedestal, intro,
         // keep the finger while petting so the screen's ScrollView doesn't steal it
         onPanResponderTerminationRequest: () => !fx.current.petting,
         onPanResponderGrant: (e) => {
+          wake.current()
           start.current = drag.current
           touch.current = { x: e.nativeEvent.locationX, y: e.nativeEvent.locationY }
           stopHold()
@@ -706,7 +721,7 @@ export function KiboView({ mood = 'happy', style, mini = false, pedestal, intro,
         <Canvas
           camera={{ fov: 26, position: [0, 1.5, 8.6] }}
           gl={{ antialias: true, preserveDrawingBuffer: true }}
-          frameloop={paused || bg || appLocked ? 'never' : 'always'}
+          frameloop={paused || bg || appLocked ? 'never' : 'demand'}
           onCreated={({ gl, camera, viewport, setDpr }) => {
             gl.outputColorSpace = THREE.SRGBColorSpace
             setDpr(Math.min(viewport.dpr, mini ? 1.5 : 2)) // cap the pixel ratio: 3x screens cost more than they show
@@ -714,6 +729,8 @@ export function KiboView({ mood = 'happy', style, mini = false, pedestal, intro,
           }}
           style={{ flex: 1, touchAction: 'none' } as any}
         >
+          {/* 30 fps is plenty for a plush idle and halves the GPU work (heat / battery) */}
+          <FrameCap fps={idle ? 20 : 30} />
           <CameraFit bust={framing === 'bust'} top={wear.head === 'top-hat' || wear.head === 'golden-halo' ? 0.42 : wear.head ? 0.18 : 0} />
           <Suspense fallback={null}>
             <KiboModel mood={mood} shells={mini ? 18 : 30} drag={drag} fx={fx} pedestal={pedestal} intro={intro} onIntroDone={onIntroDone} outfit={wear} turnRef={turnRef} />

@@ -1,3 +1,4 @@
+import { useScreenFocused } from '@/lib/use-screen-focused'
 import { useQueryClient } from '@tanstack/react-query'
 import { router, useLocalSearchParams } from 'expo-router'
 import { useEffect, useState } from 'react'
@@ -29,6 +30,7 @@ type Found = { kind: 'token'; address: string } | { kind: 'wallet'; address: str
  * Photos from the library work the same way.
  */
 export default function Scan() {
+  const screenFocused = useScreenFocused() // pause the 3D Kibo while another screen is on top
   const { t } = useTranslation()
   const qc = useQueryClient()
   const wallet = useSeekerWallet()
@@ -153,7 +155,7 @@ export default function Scan() {
         {found?.kind === 'token' && risk && (
           <>
             <Panel style={{ flexDirection: 'row', alignItems: 'center', gap: 6, padding: 6, borderColor: tone, borderWidth: 2 }}>
-              <KiboView mini mood={risk.level === 'safe' ? 'happy' : 'alert'} style={{ width: 116, height: 136 }} />
+              <KiboView mini mood={risk.level === 'safe' ? 'happy' : 'alert'} style={{ width: 116, height: 136 }} paused={!screenFocused} />
               <View style={{ flex: 1, gap: 4 }}>
                 <View style={{ alignSelf: 'flex-start', backgroundColor: tone, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 99 }}>
                   <Txt v="tiny" color="#fff">{risk.level === 'high' ? t('scan.high') : risk.level === 'caution' ? t('scan.caution') : t('scan.safe')}</Txt>

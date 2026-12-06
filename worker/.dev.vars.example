@@ -17,3 +17,11 @@ JUP_API_KEY=
 
 # Optional: Jupiter referral account (public key) to collect the 0.5% referral fee
 JUP_REFERRAL_ACCOUNT=
+
+# Solana RPC. Public endpoints work locally, but they block Cloudflare Workers, so in production set both as
+# secrets pointing at a keyed provider (e.g. https://devnet.helius-rpc.com/?api-key=...).
+RPC_DEVNET=https://api.devnet.solana.com
+RPC_MAINNET=https://api.mainnet-beta.solana.com
+
+# devnet $KIBO mint, written by `node scripts/create-kibo-token.mjs`
+KIBO_TOKEN_MINT=

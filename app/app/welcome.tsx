@@ -1,3 +1,4 @@
+import { useScreenFocused } from '@/lib/use-screen-focused'
 import { router } from 'expo-router'
 import { useState } from 'react'
 import { View } from 'react-native'
@@ -17,6 +18,7 @@ const PERKS: { icon: GameIconName; title: string; body: string }[] = [
 ]
 
 export default function Welcome() {
+  const screenFocused = useScreenFocused() // pause the 3D Kibo while another screen is on top
   const { t } = useTranslation()
   const wallet = useSeekerWallet()
   const [busy, setBusy] = useState(false)
@@ -42,7 +44,7 @@ export default function Welcome() {
       </View>
 
       <View style={{ flex: 1, marginHorizontal: -16, minHeight: 240 }}>
-        <KiboView mood="happy" pedestal="night" style={{ flex: 1 }} />
+        <KiboView mood="happy" pedestal="night" style={{ flex: 1 }} paused={!screenFocused} />
       </View>
 
       {/* what you get */}

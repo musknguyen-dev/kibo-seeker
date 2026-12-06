@@ -1,3 +1,4 @@
+import { useScreenFocused } from '@/lib/use-screen-focused'
 import { useQueryClient } from '@tanstack/react-query'
 import { router } from 'expo-router'
 import { Address } from '@solana/kit'
@@ -59,6 +60,7 @@ function Price({ item, small }: { item: ShopItem; small?: boolean }) {
 }
 
 export default function OutfitScreen() {
+  const screenFocused = useScreenFocused() // pause the 3D Kibo while another screen is on top
   const { t } = useTranslation()
   const dark = useDark()
   const qc = useQueryClient()
@@ -148,7 +150,7 @@ export default function OutfitScreen() {
         const prep = await prepareTransfer(wallet.client.rpc, { owner: wallet.account.address as Address, to: kiboPay.treasury as Address, token: kibo, raw, priority: 'auto' })
         if (!prep.sim.ok) throw new Error(t('outfit.simFailed'))
         if (!(await dialog.authorize(t('outfit.authorize', { n: i.price, name: name(i) })))) return
-        sig = await wallet.signAndSend(prep.wire)
+        sig = await wallet.signAndSend(await prep.rebuild().catch(() => prep.wire))
         const st = await confirm(wallet.client.rpc, sig)
         if (st === 'failed') throw new Error(t('outfit.payFailed'))
       }
@@ -199,7 +201,7 @@ export default function OutfitScreen() {
               borderColor: on || tryId ? C.violet2 : dark ? C.line : 'rgba(255,255,255,0.9)',
             }}
           >
-            {showId && OUTFIT_THUMBS[showId] ? <Image source={OUTFIT_THUMBS[showId]} style={{ width: 50, height: 50 }} contentFit="contain" /> : <Icon name="plus" size={20} color={C.muted} />}
+            {showId && OUTFIT_THUMBS[showId] ? <Image source={OUTFIT_THUMBS[showId]} style={{ width: 50, height: 50 }} contentFit="contain" cachePolicy="memory" /> : <Icon name="plus" size={20} color={C.muted} />}
           </View>
         </Pressable>
         {worn && !tryId ? (
@@ -262,7 +264,7 @@ export default function OutfitScreen() {
           {left.map((s) => <SlotBox key={s} slot={s} />)}
         </View>
         <View style={{ flex: 1, height: '100%' }}>
-          <KiboView mood={mood} pedestal="gold" outfit={preview} turn={showBack ? Math.PI * 0.82 : 0} style={{ flex: 1 }} a11yLabel={t('outfit.previewA11y')} />
+          <KiboView mood={mood} pedestal="gold" outfit={preview} turn={showBack ? Math.PI * 0.82 : 0} style={{ flex: 1 }} a11yLabel={t('outfit.previewA11y')} paused={!screenFocused} />
           <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 2, alignItems: 'center' }}>
             {picked ? (
               <Row gap={6} style={{ backgroundColor: dark ? C.surface : 'rgba(255,255,255,0.92)', paddingVertical: 6, paddingHorizontal: 12, borderRadius: 14, alignItems: 'center', maxWidth: '100%' }}>
@@ -314,7 +316,7 @@ export default function OutfitScreen() {
                   {/* rarity glow behind the item */}
                   <View style={{ width: '100%', aspectRatio: 1, borderRadius: 16, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', backgroundColor: `${rc}${dark ? '2e' : '1c'}` }}>
                     <View style={{ position: 'absolute', width: '70%', height: '70%', borderRadius: 999, backgroundColor: `${rc}${dark ? '33' : '26'}` }} />
-                    {OUTFIT_THUMBS[i.id] ? <Image source={OUTFIT_THUMBS[i.id]} style={{ width: '88%', height: '88%', opacity: locked ? 0.45 : 1 }} contentFit="contain" /> : <Icon name="gift" size={34} color={rc} />}
+                    {OUTFIT_THUMBS[i.id] ? <Image source={OUTFIT_THUMBS[i.id]} style={{ width: '88%', height: '88%', opacity: locked ? 0.45 : 1 }} contentFit="contain" cachePolicy="memory" /> : <Icon name="gift" size={34} color={rc} />}
                     {i.currency === 'kibo' || i.currency === 'gacha' ? (
                       <View style={{ position: 'absolute', top: 5, left: 5, backgroundColor: i.currency === 'kibo' ? KIBO_LOGO : '#c2479a', borderRadius: 8, paddingHorizontal: 5, paddingVertical: 1 }}>
                         <Txt style={{ color: '#fff', fontFamily: F.bodyBlack, fontSize: 9 }}>{i.currency === 'kibo' ? 'KIBO' : 'GACHA'}</Txt>
@@ -351,7 +353,7 @@ export default function OutfitScreen() {
       {action ? (
         <View style={{ position: 'absolute', left: 16, right: 16, bottom: 18 }}>
           <Panel style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 10 }}>
-            {picked && OUTFIT_THUMBS[picked.id] ? <Image source={OUTFIT_THUMBS[picked.id]} style={{ width: 44, height: 44 }} contentFit="contain" /> : null}
+            {picked && OUTFIT_THUMBS[picked.id] ? <Image source={OUTFIT_THUMBS[picked.id]} style={{ width: 44, height: 44 }} contentFit="contain" cachePolicy="memory" /> : null}
             <View style={{ flex: 1 }}>
               <Txt v="small" numberOfLines={1} style={{ fontFamily: F.bodyBlack }}>{picked ? name(picked) : ''}</Txt>
               {picked && !picked.owned ? <Price item={picked} small /> : <Txt v="tiny" color={C.muted}>{t('outfit.owned')}</Txt>}

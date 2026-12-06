@@ -20,6 +20,7 @@ import { useSecurity } from '@/lib/security'
 import { useSession } from '@/lib/session'
 import { usePrefs } from '@/lib/prefs'
 import { useThemeSync } from '@/lib/theme-mode'
+import { clearImageCacheOnUpdate } from '@/lib/image-cache'
 
 SplashScreen.preventAutoHideAsync().catch(() => {})
 
@@ -40,6 +41,7 @@ export default function RootLayout() {
   useEffect(() => {
     useSession.getState().load()
     useSecurity.getState().load()
+    clearImageCacheOnUpdate()
   }, [])
   useEffect(() => {
     if (fontsLoaded && ready) SplashScreen.hideAsync().catch(() => {})

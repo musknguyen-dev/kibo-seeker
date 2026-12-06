@@ -9,6 +9,7 @@ import { Address, getBase58Decoder } from '@solana/kit'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Client, createDefaultClient, SolanaCluster } from '@wallet-ui/react-native-kit'
 import { createContext, PropsWithChildren, useContext, useMemo } from 'react'
+import { findLandedSignature } from '@/lib/solana/recover-send'
 
 // Wallet access goes ONLY through Seeker Connect / Mobile Wallet Adapter. Kibo never sees keys.
 export interface SeekerWalletAccount {
@@ -99,8 +100,17 @@ export function SeekerWalletProvider({
       identity,
       async signAndSend(wire) {
         connected()
-        const [signature] = await (await seeker()).signAndSendTransactions([wire], { commitment: 'confirmed' })
-        return getBase58Decoder().decode(signature)
+        const { address } = connected()
+        try {
+          const [signature] = await (await seeker()).signAndSendTransactions([wire], { commitment: 'confirmed' })
+          return getBase58Decoder().decode(signature)
+        } catch (e) {
+          // A wallet may report failure although the transaction landed. Never resend; just look for it on chain.
+          if (/declin|reject|cancel/i.test(String((e as Error)?.message ?? e))) throw e
+          const landed = await findLandedSignature(client.rpc, address, wire)
+          if (landed) return landed
+          throw e
+        }
       },
       async signOnly(wire) {
         connected()

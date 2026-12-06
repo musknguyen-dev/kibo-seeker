@@ -1,3 +1,4 @@
+import { useScreenFocused } from '@/lib/use-screen-focused'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { router } from 'expo-router'
 import { LinearGradient } from 'expo-linear-gradient'
@@ -50,6 +51,7 @@ const rName = (t: TFunction, id: string, fallback: string) => t(`rewards.items.$
 const rDesc = (t: TFunction, id: string, fallback: string) => t(`rewards.items.${id}.desc`, { defaultValue: fallback })
 
 export default function Rewards() {
+  const screenFocused = useScreenFocused() // pause the 3D Kibo while another screen is on top
   const { t, i18n } = useTranslation()
   const dark = useDark()
   const qc = useQueryClient()
@@ -93,7 +95,7 @@ export default function Rewards() {
         <View style={{ borderRadius: 28, overflow: 'hidden' }}>
           <LinearGradient colors={['#6f58d9', '#33267f']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 18, minHeight: 170 }}>
             <View style={{ position: 'absolute', right: -6, bottom: -4, width: 150, height: 170 }}>
-              <KiboView mini mood="joy" style={{ flex: 1 }} />
+              <KiboView mini mood="joy" style={{ flex: 1 }} paused={!screenFocused} />
             </View>
             <Txt v="tiny" color="rgba(255,255,255,0.7)" style={{ letterSpacing: 1.3 }}>{t('rewards.yourBites')}</Txt>
             <Row gap={8} style={{ marginTop: 2 }}>

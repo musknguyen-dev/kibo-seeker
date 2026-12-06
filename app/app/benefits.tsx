@@ -1,3 +1,4 @@
+import { useScreenFocused } from '@/lib/use-screen-focused'
 import { router } from 'expo-router'
 import { LinearGradient } from 'expo-linear-gradient'
 import { ScrollView, View } from 'react-native'
@@ -26,6 +27,7 @@ const TIERS: { level: number; key: TierKey; color: [string, string]; perks: Perk
 const LADDER: [number, number][] = [[5, 25], [10, 50], [15, 75], [20, 100]]
 
 export default function Benefits() {
+  const screenFocused = useScreenFocused() // pause the 3D Kibo while another screen is on top
   const { t } = useTranslation()
   const dark = useDark()
   const me = useMe()
@@ -47,7 +49,7 @@ export default function Benefits() {
         <View style={{ borderRadius: 30, overflow: 'hidden' }}>
           <LinearGradient colors={['#7a64e0', '#3a2b94']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
             <View style={{ height: 250 }}>
-              <KiboView mood="love" pedestal="gold" style={{ flex: 1 }} />
+              <KiboView mood="love" pedestal="gold" style={{ flex: 1 }} paused={!screenFocused} />
               <View style={{ position: 'absolute', top: 14, left: 18 }}>
                 <Txt v="tiny" color="rgba(255,255,255,0.7)" style={{ letterSpacing: 1.2 }}>{t(`benefits.tiers.${current.key}`).toUpperCase()}</Txt>
                 <Txt style={{ fontFamily: F.displayBold, fontSize: 44, color: '#fff', lineHeight: 48 }}>{t('rewards.lv', { n: level })}</Txt>

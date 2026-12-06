@@ -15,6 +15,8 @@ export type PreparedTransfer = {
   to: Address
   raw: bigint
   token: PricedHolding
+  /** The same transaction with a fresh blockhash. Call right before the wallet signs (reviews take time). */
+  rebuild: () => Promise<Uint8Array>
 }
 
 /**
@@ -29,17 +31,17 @@ export async function prepareTransfer(rpc: Rpc, p: { owner: Address; to: Address
   const draft = await buildTransaction(rpc, p.owner, built.instructions, { microLamports: micro })
   const watch = [p.owner, ...(built.sourceAta ? [built.sourceAta] : [])]
   const sim = await simulate(rpc, draft.base64, watch)
-  const final = sim.ok && sim.unitsConsumed
-    ? await buildTransaction(rpc, p.owner, built.instructions, { microLamports: micro, unitLimit: Math.ceil(sim.unitsConsumed * 1.2) + 300 })
-    : draft
-  return { wireB64: final.base64, wire: final.wire, fee: final.feeLamports, rent, sim, to: p.to, raw: p.raw, token: p.token }
+  const opts = sim.ok && sim.unitsConsumed ? { microLamports: micro, unitLimit: Math.ceil(sim.unitsConsumed * 1.2) + 300 } : { microLamports: micro }
+  const final = opts.unitLimit ? await buildTransaction(rpc, p.owner, built.instructions, opts) : draft
+  const rebuild = async () => (await buildTransaction(rpc, p.owner, built.instructions, opts)).wire
+  return { wireB64: final.base64, wire: final.wire, fee: final.feeLamports, rent, sim, to: p.to, raw: p.raw, token: p.token, rebuild }
 }
 
 export type TransferResult = { sig: string; status: 'confirmed' | 'finalized' | 'failed' | 'timeout' | 'pending'; xp?: number }
 
 /** Wallet signs and sends; then we wait for confirmation and ask the server for the transfer XP. */
 export async function submitTransfer(rpc: Rpc, signAndSend: (wire: Uint8Array) => Promise<string>, t: PreparedTransfer): Promise<TransferResult> {
-  const sig = await signAndSend(t.wire)
+  const sig = await signAndSend(await t.rebuild().catch(() => t.wire))
   const status = await confirm(rpc, sig)
   let xp: number | undefined
   if (status === 'confirmed' || status === 'finalized') {

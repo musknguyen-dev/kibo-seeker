@@ -17,7 +17,7 @@ import { usePrefs } from '@/lib/prefs'
 import { checkRecipient } from '@/lib/solana/address'
 import { parseQr, PayRequest } from '@/lib/solana/pay'
 import { Simulation } from '@/lib/solana/tx'
-import { isRejection, prepareTransfer, submitTransfer } from '@/lib/transfer'
+import { isRejection, prepareTransfer, PreparedTransfer, submitTransfer } from '@/lib/transfer'
 import { PaySheet } from '@/components/pay-sheet'
 import { QrScanner } from '@/components/qr-scanner'
 import { goBack } from '@/lib/nav'
@@ -27,7 +27,7 @@ import { toast } from '@/lib/toast'
 import { notify } from '@/lib/notifications'
 import { NfcSheet } from '@/components/nfc-sheet'
 
-type Review = { wireB64: string; wire: Uint8Array; fee: bigint; rent: bigint; sim: Simulation; to: Address; raw: bigint; token: PricedHolding }
+type Review = PreparedTransfer
 const AVATARS = ['#7a5ae0', '#e0862f', '#239c76', '#cf5d8d', '#3a8ad6', '#b9862a']
 const avatarColor = (a: string) => AVATARS[[...a].reduce((s, ch) => s + ch.charCodeAt(0), 0) % AVATARS.length]
 

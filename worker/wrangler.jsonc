@@ -13,8 +13,7 @@
   "vars": {
     "CLUSTER": "devnet",
     "SIWS_DOMAIN": "kibo.app",
-    "RPC_DEVNET": "https://devnet.rpcpool.com",
-    "RPC_MAINNET": "https://api.mainnet-beta.solana.com",
+    // RPC_DEVNET / RPC_MAINNET are Worker secrets (keyed provider URL): public Solana RPCs block Workers.
     "CG_PLAN": "pro"
   },
   "d1_databases": [

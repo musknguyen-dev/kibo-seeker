@@ -100,7 +100,7 @@ export default function GachaScreen() {
         const raw = pack.currency === 'kibo' ? BigInt(Math.round(pack.price * 10 ** token.decimals)) : BigInt(Math.round(pack.price * 1e9))
         const prep = await prepareTransfer(wallet.client.rpc, { owner: wallet.account.address as Address, to: g.data.pay.treasury as Address, token, raw, priority: 'auto' })
         if (!prep.sim.ok) throw new Error(t('outfit.simFailed'))
-        sig = await wallet.signAndSend(prep.wire)
+        sig = await wallet.signAndSend(await prep.rebuild().catch(() => prep.wire))
         if ((await confirm(wallet.client.rpc, sig)) === 'failed') throw new Error(t('outfit.payFailed'))
       }
       let r: OpenResult | null = null
@@ -174,7 +174,7 @@ export default function GachaScreen() {
             return (
               <Pressable key={id} disabled={busy} onPress={() => { Haptics.selectionAsync().catch(() => {}); setPackId(id); setPhase('idle') }} style={{ flex: 1 }} accessibilityRole="tab" accessibilityState={{ selected: on }}>
                 <View style={{ alignItems: 'center', paddingVertical: 6, borderRadius: 18, backgroundColor: on ? C.surface : C.chip, borderWidth: on ? 2 : 1, borderColor: on ? PACK_STYLE[id].accent : C.line }}>
-                  <Image source={PACK_ART[id]} style={{ width: 40, height: 40 }} contentFit="contain" />
+                  <Image source={PACK_ART[id]} style={{ width: 40, height: 40 }} contentFit="contain" cachePolicy="memory" />
                   <Txt v="tiny" style={{ fontFamily: on ? F.bodyBlack : undefined }} numberOfLines={1}>{t(`gacha.pack.${id}`)}</Txt>
                 </View>
               </Pressable>
@@ -185,7 +185,7 @@ export default function GachaScreen() {
         {/* stage */}
         <View style={{ height: 300, borderRadius: 28, overflow: 'hidden' }}>
           <LinearGradient colors={dark ? st.gradDark : st.grad} style={{ position: 'absolute', inset: 0 }} />
-          <PackView key={packId} pack={packId} phase={phase} glow={glow} style={{ flex: 1 }} onOpened={() => setShown(result)} />
+          <PackView key={packId} pack={packId} phase={phase} glow={glow} style={{ flex: 1 }} onOpened={() => setShown(result)} paused={!!shown} />
           {pack ? (
             <View style={{ position: 'absolute', left: 14, top: 12, right: 14, flexDirection: 'row', justifyContent: 'space-between' }}>
               <View style={{ backgroundColor: 'rgba(255,255,255,0.85)', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12 }}>
@@ -231,7 +231,7 @@ export default function GachaScreen() {
                 g.data!.items[tier].map((id) => (
                   <View key={id} style={{ width: 64, alignItems: 'center', gap: 2 }}>
                     <View style={{ width: 58, height: 58, borderRadius: 16, backgroundColor: `${TIER_COLOR[tier]}26`, borderWidth: 1.5, borderColor: TIER_COLOR[tier], alignItems: 'center', justifyContent: 'center' }}>
-                      {OUTFIT_THUMBS[id] ? <Image source={OUTFIT_THUMBS[id]} style={{ width: 48, height: 48 }} contentFit="contain" /> : null}
+                      {OUTFIT_THUMBS[id] ? <Image source={OUTFIT_THUMBS[id]} style={{ width: 48, height: 48 }} contentFit="contain" cachePolicy="memory" /> : null}
                     </View>
                     <Txt style={{ fontSize: 9, fontFamily: F.bodyBlack, color: TIER_COLOR[tier] }}>{t(`outfit.rarity.${tier}`)}</Txt>
                   </View>

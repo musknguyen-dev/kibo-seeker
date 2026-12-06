@@ -1,3 +1,4 @@
+import { useScreenFocused } from '@/lib/use-screen-focused'
 import { useQueryClient } from '@tanstack/react-query'
 import { router } from 'expo-router'
 import { LinearGradient } from 'expo-linear-gradient'
@@ -20,6 +21,7 @@ type Phase = 'egg' | 'name' | 'hatching' | 'done'
 const NAMES = ['Mochi', 'Bao', 'Momo', 'Kiki', 'Tofu', 'Pudding']
 
 export default function Hatch() {
+  const screenFocused = useScreenFocused() // pause the 3D Kibo while another screen is on top
   const { t } = useTranslation()
   const qc = useQueryClient()
   const { chain } = useSeekerWallet()
@@ -70,7 +72,7 @@ export default function Hatch() {
       {/* stage */}
       <View style={{ flex: 1, marginHorizontal: -16, alignItems: 'center', justifyContent: 'center' }}>
         {phase === 'done' ? (
-          <KiboView mood="celebrate" pedestal="gold" style={{ position: 'absolute', inset: 0 }} />
+          <KiboView mood="celebrate" pedestal="gold" style={{ position: 'absolute', inset: 0 }} paused={!screenFocused} />
         ) : (
           <Pressable onPress={() => phase === 'egg' && setPhase('name')} accessibilityRole="button" accessibilityLabel={t('hatch.eggA11y')}>
             <View style={{ alignItems: 'center' }}>

@@ -29,7 +29,9 @@ export type BuiltTx = { wire: Uint8Array; base64: string; feeLamports: bigint }
  * A compute-budget pair is prepended: a unit limit sized from simulation, and an optional priority price.
  */
 export async function buildTransaction(rpc: Rpc, feePayer: Address, instructions: Instruction[], opts: { unitLimit?: number; microLamports?: bigint } = {}): Promise<BuiltTx> {
-  const { value: blockhash } = await rpc.getLatestBlockhash({ commitment: 'confirmed' }).send()
+  // 'finalized': every RPC node (including the one the wallet sends through) already knows this blockhash;
+  // a 'confirmed' one can be unknown to a lagging node and fail preflight with BlockhashNotFound.
+  const { value: blockhash } = await rpc.getLatestBlockhash({ commitment: 'finalized' }).send()
   const budget: Instruction[] = []
   if (opts.unitLimit) budget.push(getSetComputeUnitLimitInstruction({ units: opts.unitLimit }))
   if (opts.microLamports && opts.microLamports > 0n) budget.push(getSetComputeUnitPriceInstruction({ microLamports: opts.microLamports }))
@@ -138,8 +140,12 @@ export async function accountExists(rpc: Rpc, a: Address): Promise<boolean> {
 export async function confirm(rpc: Rpc, signature: string, timeoutMs = 60000): Promise<'confirmed' | 'finalized' | 'failed' | 'timeout'> {
   const start = Date.now()
   while (Date.now() - start < timeoutMs) {
-    const { value } = await rpc.getSignatureStatuses([signature]).send()
-    const s = value[0]
+    // A network blip must not turn a sent payment into an error: keep polling until the deadline.
+    const s = await rpc
+      .getSignatureStatuses([signature])
+      .send()
+      .then((r: { value: ({ err?: unknown; confirmationStatus?: string } | null)[] }) => r.value[0])
+      .catch(() => null)
     if (s?.err) return 'failed'
     if (s?.confirmationStatus === 'finalized') return 'finalized'
     if (s?.confirmationStatus === 'confirmed') return 'confirmed'

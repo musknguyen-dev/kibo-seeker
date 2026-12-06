@@ -34,10 +34,20 @@ export function KiboTabButton({ focused, onPress, barColor }: { focused: boolean
   const breath = useRef(new Animated.Value(0)).current
   const press = useRef(new Animated.Value(0)).current
 
+  // One breath every 7–10 s, then perfectly still. A never-ending loop here would make the whole window
+  // redraw 60 times a second on every screen (the tab bar is always visible), which costs battery and heat.
   useEffect(() => {
-    const loop = Animated.loop(Animated.timing(breath, { toValue: 1, duration: 3600, easing: Easing.linear, useNativeDriver: true }))
-    loop.start()
-    return () => loop.stop()
+    let alive = true
+    let id: ReturnType<typeof setTimeout>
+    const next = () => {
+      id = setTimeout(() => {
+        if (!alive) return
+        breath.setValue(0)
+        Animated.timing(breath, { toValue: 1, duration: 3600, easing: Easing.linear, useNativeDriver: true }).start(() => alive && next())
+      }, 3500 + Math.random() * 3000)
+    }
+    next()
+    return () => { alive = false; clearTimeout(id); breath.stopAnimation() }
   }, [breath])
 
   // blinks, and an occasional wave (more often while Kibo's home is open)

@@ -54,6 +54,7 @@ const MC: Record<string, Mc> = {
   crystal: { base: '#bfe6ff', shadow: '#4a5fd0', spec: '#ffffff', specPow: 90, specK: 1.6, rim: '#ffb8f5', rimK: 1, metal: 0.5 },
   rocketRed: { base: '#ff4d5e', shadow: '#5e0612', spec: '#fff0f2', specPow: 60, specK: 1.1, rim: '#ffb0b8', rimK: 0.5 },
   ribbonBlue: { base: '#2f6bff', shadow: '#081a5a', spec: '#dfe8ff', specPow: 30, specK: 0.6, rim: '#93b4ff', rimK: 0.5, sheen: 0.5 },
+  foil: { base: '#ffffff', shadow: '#9ea4b8', spec: '#ffffff', specPow: 30, specK: 0.85, rim: '#ffffff', rimK: 0.55, metal: 0.2 },
   flame: { base: '#ffb23a', shadow: '#ff4d1a', spec: '#fff7c2', specPow: 8, specK: 0.8, rim: '#fff2a8', rimK: 1 },
 }
 
@@ -136,6 +137,13 @@ export function mat(name: keyof typeof MC, opts: { transparent?: number; double?
   }
   m.toneMapped = false // the fur shader isn't tone-mapped either, so colours match
   matCache[key] = m
+  return m
+}
+/** A matcap material that also carries a colour map (the printed foil of the gacha packs). Not cached. */
+export function matWithMap(name: keyof typeof MC, map: THREE.Texture, opts: { alphaTest?: number; double?: boolean } = {}): THREE.MeshMatcapMaterial {
+  texCache[name] = texCache[name] ?? makeMatcap(MC[name])
+  const m = new THREE.MeshMatcapMaterial({ matcap: texCache[name], map, alphaTest: opts.alphaTest ?? 0, side: opts.double ? THREE.DoubleSide : THREE.FrontSide })
+  m.toneMapped = false
   return m
 }
 function glass(color: string, opacity: number): THREE.Material {

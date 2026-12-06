@@ -55,7 +55,7 @@ CoinGecko data is the core of the app. All calls go through our Worker (`worker/
 - **Kibo**: a 3D plush pet (custom fur shader) whose mood follows your portfolio. XP comes from useful habits (scanning tokens, check-ins, guessing candles), not trading volume. Hatch it into an NFT and level it up.
 - **Kibo's home** (centre tab): the assistant: market brief, wallet check-up, 7-day digest, token scan, price alerts.
 - **Wardrobe**: 24 procedurally modelled 3D accessories in four slots (head, face, neck, back), bought with in-game Bites or devnet KIBO.
-- **Gacha**: three packs (Bites / KIBO / SOL on devnet) with published odds, a pity counter and daily limits, all rolled on the server; exclusive outfits, Bites or KIBO.
+- **Gacha**: three chrome-foil blind packs (Bites / KIBO / SOL on devnet) that you tear open in 3D; the card inside rises, flips and lands in a staged reveal with haptics. Published odds, a pity counter and daily limits, all rolled on the server; exclusive outfits, Bites or KIBO.
 - **Notifications inbox**, **6 languages** (EN, VI, ES, ZH, JA, KO), **light / dark theme**, app lock with biometrics + passcode.
 
 ## Run it
@@ -68,6 +68,7 @@ Requirements: Node 20+, Android SDK / an emulator or a device, a wallet that spe
    cp .dev.vars.example .dev.vars   # fill in your own keys (CoinGecko key, devnet authority, JWT secret)
    npm run db:migrate:local && npm run dev
    ```
+   Deployed, `RPC_DEVNET` / `RPC_MAINNET` are Worker secrets pointing at a keyed RPC (Helius): public Solana RPCs refuse Cloudflare Workers. To try KIBO / SOL purchases with a test wallet: `node scripts/fund-test-wallet.mjs <address> 0.2 200` (devnet SOL + test KIBO).
 2. **App**
    ```bash
    cd app && npm install
@@ -90,7 +91,7 @@ Tests: `cd app && npm test` (unit), `cd worker && npm test` (routes against Mini
 
 ## Security model (short)
 
-Non-custodial. Every transaction is simulated before signing; recipients are checked for invalid, self, first-time, program-owned and look-alike addresses; purchases are verified on-chain by the server and each payment signature can be used once; secrets (CoinGecko key, devnet authority, JWT secret) live only in Worker secrets; no key ships in the APK or this repo.
+Non-custodial. Every transaction is simulated before signing; if a wallet reports a send as failed, Kibo never resends: it looks the transaction up on chain by its blockhash first, so a payment that did land still completes the purchase; recipients are checked for invalid, self, first-time, program-owned and look-alike addresses; purchases are verified on-chain by the server and each payment signature can be used once; secrets (CoinGecko key, devnet authority, JWT secret) live only in Worker secrets; no key ships in the APK or this repo.
 
 ## Notes
 

@@ -75,13 +75,15 @@ Pay with in-game Bites or devnet $KIBO, verified on-chain by our server. @solana
 
 ---
 
-## 7. Gacha with fair, published odds
+## 7. Tear open a blind pack
 
-Three packs, four rarity tiers, a pity counter and daily limits, all rolled on the server and shown in the app. Exclusive outfits like the Galaxy Crown and Dragon Wings 🐉
+Gacha, but make it feel like a real pull: pick a chrome-foil blind pack, tear it open, and a card rises out in a burst of light, flips slowly and lands with its rarity.
+
+Three packs, four tiers, a pity counter and daily limits, all rolled on the server with the odds shown in the app. Exclusive outfits like the Galaxy Crown and Dragon Wings 🐉
 
 Devnet test tokens only. @solanamobile @coingecko_api @superteam
 
-📎 `design/gacha.jpg` + `design/gacha-reveal.png`
+📎 screen recording of a pack opening on the emulator
 
 ---
 
